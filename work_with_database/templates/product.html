@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Телефон{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ phone.name }}</h1>
+
+    <img src="{{ phone.image }}" width="300">
+
+    <p>Цена: {{ phone.price }}</p>
+    <p>Дата выхода: {{ phone.release_date }}</p>
+
+    <p>
+        {% if phone.lte_exists %}
+            LTE есть
+        {% else %}
+            LTE нет
+        {% endif %}
+    </p>
+
+    <a href="/catalog/">← Назад в каталог</a>
+</div>
+{% endblock %}

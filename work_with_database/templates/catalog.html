@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Каталог</h1>
+
+    <div class="sort-block">
+        <a href="?sort=name">По названию</a> |
+        <a href="?sort=min_price">Сначала дешёвые</a> |
+        <a href="?sort=max_price">Сначала дорогие</a>
+    </div>
+
+    <div class="content">
+        {% for phone in phones %}
+            <div class="card">
+                <h2>
+                    <a href="/catalog/{{ phone.slug }}/">
+                        {{ phone.name }}
+                    </a>
+                </h2>
+
+                <img src="{{ phone.image }}" width="200">
+
+                <p>Цена: {{ phone.price }}</p>
+
+                <p>
+                    {% if phone.lte_exists %}
+                        LTE есть
+                    {% else %}
+                        LTE нет
+                    {% endif %}
+                </p>
+            </div>
+        {% empty %}
+            <p>Телефоны не найдены</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
